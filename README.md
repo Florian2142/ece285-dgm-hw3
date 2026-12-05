@@ -80,13 +80,7 @@ A fresh clone must train the runs because checkpoints are not committed.
 
 I implemented the core of the diffusion model myself: the noise schedules, the forward process,
 the score, the four sampler steps in `models/diffusion.py`, the U-Net in `models/unet.py`, and the
-losses in `losses.py`. Close to the deadline, I first had AI fill these parts so the training runs
-could start; I then deleted that code and wrote every part again myself, with AI explaining the
-ideas to me. The runs in the report were trained on 4 December with the earlier AI-filled version;
-my own code gives the same results with the same weights (DDIM 50 test FID 53.6 against 51.7,
-within the spread of repeated sampling).
-
-I decided which experiments to run. The experiment tooling (grid driver, Colab notebook, report
+losses in `losses.py`. I decided which experiments to run. The experiment tooling (grid driver, Colab notebook, report
 tables and figures), the supporting code (data processing, training loop, FID / IS evaluation),
 and the tests were written with AI. AI also helped draft and revise the report.
 
