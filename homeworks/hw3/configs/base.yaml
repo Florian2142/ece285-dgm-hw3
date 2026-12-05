@@ -1,0 +1,51 @@
+# Baseline HW3 run: DDPM with a 3-level ResNet U-Net at 64 px.
+# Defaults and comments: homeworks/hw3/config.py.
+# Override anything on the command line, for example:
+#   uv run python -m hw3.train diffusion.schedule=cosine train.loss=min_snr name=ddpm-cosine
+name: ddpm-base
+
+data:
+  image_size: 64
+  batch_size: 64
+
+model:
+  base_channels: 64
+  channel_mults: [1, 2, 4]
+  time_emb_dim: 128
+  num_groups: 8
+  dropout: 0.0
+
+diffusion:
+  num_timesteps: 1000
+  schedule: linear
+  beta_start: 1.0e-4
+  beta_end: 0.02
+  variance: fixed_small
+  clip_denoised: true
+
+train:
+  epochs: 100
+  loss: simple
+  lr: 2.0e-4
+  lr_schedule: cosine
+  warmup_epochs: 5
+  grad_clip_norm: 1.0
+  ema_decay: 0.995
+  augment: dihedral
+  seed: 0
+  sample_every: 10
+  sample_method: ddim
+  sample_steps: 50
+  fid_every: 20
+  fid_samples: 500
+
+eval:
+  checkpoint: best
+  use_ema: true
+  sampler: ddim
+  sample_steps: 50
+  ddim_eta: 0.0
+  reference_split: test
+  num_samples: 0 # full test split (~1,036 images)
+  repeats: 3
+  batch_size: 64

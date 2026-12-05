@@ -1,0 +1,46 @@
+{
+  "run": "20261204-055814-g-lin-simple",
+  "checkpoint": "best",
+  "weights": "ema",
+  "sampler": "ddpm",
+  "sample_steps": 1000,
+  "ddim_eta": 0.0,
+  "reference_split": "test",
+  "num_samples": 1033,
+  "repeats": 1,
+  "seed": 1234,
+  "preprocessing": "PIL bilinear 299x299, RGB, [0,1]; torchvision Inception-v3",
+  "scores": {
+    "fid": "ignite FID() default as in the tutorial: 1000-d class probabilities",
+    "fid_2048": "ignite FID on 2048-d pool features (standard definition)",
+    "inception_score": "ignite InceptionScore() default"
+  },
+  "samples": {
+    "fid": {
+      "mean": 0.022507675844242986,
+      "std": 0.0,
+      "values": [
+        0.022507675844242986
+      ]
+    },
+    "fid_2048": {
+      "mean": 53.881626406111934,
+      "std": 0.0,
+      "values": [
+        53.881626406111934
+      ]
+    },
+    "inception_score": {
+      "mean": 2.0671556061078333,
+      "std": 0.0,
+      "values": [
+        2.0671556061078333
+      ]
+    }
+  },
+  "real_train_images": {
+    "fid": 0.010371565206004102,
+    "fid_2048": 20.710858015238784,
+    "inception_score": 3.0875410103428274
+  }
+}

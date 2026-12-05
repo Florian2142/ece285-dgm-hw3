@@ -1,0 +1,10 @@
+plan,name,run,epochs,best_val_fid_2048,best_epoch,best_val_loss,final_train_loss,train_time_min,overrides
+main,main-cos-simple,20261204-052856-main-cos-simple,400,66.5437985536069,375,0.06581500992038605,0.06419866974175718,21.7,diffusion.schedule=cosine train.loss=simple
+grid,g-lin-simple,20261204-055814-g-lin-simple,150,89.69685826473889,150,0.037978531164862564,0.035677814896876714,8.2,diffusion.schedule=linear train.loss=simple
+grid,g-cos-simple,20261204-060629-g-cos-simple,150,83.05280481240985,150,0.0683058961355978,0.06546452440950055,8.2,diffusion.schedule=cosine train.loss=simple
+grid,g-lin-minsnr,20261204-061445-g-lin-minsnr,150,82.33308408453433,150,0.0153565809776105,0.014622494839595561,8.1,diffusion.schedule=linear train.loss=min_snr
+grid,g-cos-minsnr,20261204-062300-g-cos-minsnr,150,73.17884112597801,150,0.02573827841440163,0.02571480627046746,8.2,diffusion.schedule=cosine train.loss=min_snr
+extras,x-cos-lr1e-4,20261204-072222-x-cos-lr1e-4,150,105.4938644797245,150,0.07045321778276771,0.06758502371001211,8.2,diffusion.schedule=cosine train.loss=simple train.lr=1.0e-4
+extras,x-cos-lr5e-4,20261204-073038-x-cos-lr5e-4,150,86.18831585556717,150,0.06676841583348488,0.06397746622995222,8.2,diffusion.schedule=cosine train.loss=simple train.lr=5.0e-4
+extras,x-cos-drop0.1,20261204-073854-x-cos-drop0.1,150,82.44641696933803,150,0.06827454235257402,0.06660334633284584,8.3,diffusion.schedule=cosine train.loss=simple model.dropout=0.1
+extras,x-cos-wide128,20261204-074717-x-cos-wide128,150,73.91960439299021,150,0.06647671554272683,0.06370095329495716,15.3,"diffusion.schedule=cosine train.loss=simple model.base_channels=128 model.channel_mults=[1,2,2,2]"

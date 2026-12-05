@@ -1,0 +1,53 @@
+name: g-cos-minsnr
+data:
+  image_size: 64
+  batch_size: 64
+  num_workers: 0
+model:
+  base_channels: 64
+  channel_mults:
+  - 1
+  - 2
+  - 4
+  time_emb_dim: 128
+  num_groups: 8
+  dropout: 0.0
+diffusion:
+  num_timesteps: 1000
+  schedule: cosine
+  beta_start: 0.0001
+  beta_end: 0.02
+  cosine_s: 0.008
+  variance: fixed_small
+  clip_denoised: true
+train:
+  epochs: 150
+  loss: min_snr
+  min_snr_gamma: 5.0
+  lr: 0.0002
+  weight_decay: 0.0
+  lr_schedule: cosine
+  warmup_epochs: 5
+  grad_clip_norm: 1.0
+  ema_decay: 0.999
+  augment: dihedral
+  seed: 0
+  device: auto
+  sample_every: 25
+  sample_method: ddim
+  sample_steps: 50
+  fid_every: 25
+  fid_samples: 500
+  max_batches_per_epoch: 0
+eval:
+  checkpoint: best
+  use_ema: true
+  sampler: ddim
+  sample_steps: 50
+  ddim_eta: 0.0
+  reference_split: test
+  num_samples: 0
+  repeats: 3
+  batch_size: 64
+  real_baseline: true
+  seed: 1234
